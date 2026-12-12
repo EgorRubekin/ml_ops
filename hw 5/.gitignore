@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+models/*
+reports/*
+data/*.csv
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml

@@ -1,0 +1,132 @@
+version: 2
+models:
+- name: stg_transactions
+  description: Очистка транзакций и сегментация чеков
+  columns:
+  - name: transaction_id
+    description: Идентификатор транзакции
+    tests:
+    - not_null
+    - unique
+  - name: target
+    description: Известный признак фрода
+    tests:
+    - accepted_values:
+        values:
+        - 0
+        - 1
+  - name: amount
+    description: Неотрицательная сумма
+    tests:
+    - dbt_expectations.expect_column_values_to_be_between:
+        min_value: 0
+  - name: amount_bucket
+    description: Сегмент чека
+    tests:
+    - accepted_values:
+        values:
+        - SMALL
+        - MEDIUM
+        - LARGE
+  - name: transaction_time
+    description: Время UTC
+    tests:
+    - not_null
+  - name: customer_id
+    description: Прокси клиента по имени и координатам
+    tests:
+    - not_null
+- name: mart_daily_state_metrics
+  description: Дневные показатели по штатам
+  columns:
+  - name: transaction_date
+    description: Дата UTC
+    tests:
+    - not_null
+  - name: us_state
+    description: Штат
+    tests:
+    - not_null
+  - name: p95_amount
+    description: 95-й перцентиль чека
+    tests: []
+  - name: large_share
+    description: Доля чеков от 500
+    tests: []
+  tests:
+  - dbt_utils.unique_combination_of_columns:
+      combination_of_columns:
+      - transaction_date
+      - us_state
+- name: mart_fraud_by_category
+  description: Фрод и оборот по категориям
+  columns:
+  - name: cat_id
+    description: Категория
+    tests:
+    - not_null
+    - unique
+  - name: fraud_rate
+    description: Доля фрода в процентах
+    tests: []
+- name: mart_fraud_by_state
+  description: Географический анализ фрода
+  columns:
+  - name: us_state
+    description: Штат
+    tests:
+    - not_null
+    - unique
+  - name: unique_customers
+    description: Число прокси клиентов
+    tests: []
+  - name: unique_merchants
+    description: Уникальные мерчанты
+    tests: []
+- name: mart_customer_risk_profile
+  description: Исторический риск клиентов
+  columns:
+  - name: customer_id
+    description: Прокси клиента
+    tests:
+    - not_null
+    - unique
+  - name: risk_level
+    description: Риск по историческим меткам
+    tests:
+    - accepted_values:
+        values:
+        - HIGH
+        - MEDIUM
+        - LOW
+- name: mart_hourly_fraud_pattern
+  description: Временные паттерны фрода
+  columns:
+  - name: weekday
+    description: День недели от 1 до 7
+    tests:
+    - not_null
+  - name: transaction_hour
+    description: Час UTC
+    tests:
+    - not_null
+  tests:
+  - dbt_utils.unique_combination_of_columns:
+      combination_of_columns:
+      - weekday
+      - transaction_hour
+- name: mart_merchant_analytics
+  description: Риск мерчантов с минимальным размером выборки
+  columns:
+  - name: merch
+    description: Мерчант
+    tests:
+    - not_null
+    - unique
+  - name: suspicious
+    description: Фрод от 5% при 30 и более транзакциях
+    tests:
+    - accepted_values:
+        values:
+        - 0
+        - 1
