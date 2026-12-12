@@ -1,0 +1,22 @@
+data/*.csv
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+**/dbt/dbt_packages/
+**/dbt/target/
+**/dbt/logs/
+**/.dvc/cache/
+.DS_Store
+*.py[cod]
+**/catboost_info/
+**/.dvc/tmp/
+**/dbt/.user.yml
+/additional hw/data/
+/additional hw/feature_store/data/
+/additional hw/dvc_pipeline/data/
+
+/hw 2/models/
+/hw 3/models/
+/hw 4/models/
+/hw 5/models/
+/final project/models/

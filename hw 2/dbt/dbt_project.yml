@@ -1,0 +1,19 @@
+name: fraud_analytics
+version: '1.0.0'
+config-version: 2
+profile: fraud
+model-paths: [models]
+macro-paths: [macros]
+test-paths: [tests]
+seed-paths: [seeds]
+models:
+  fraud_analytics:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+dispatch:
+  - macro_namespace: dbt_date
+    search_order: [fraud_analytics, dbt_date]
+vars:
+  "dbt_date:time_zone": UTC

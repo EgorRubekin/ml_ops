@@ -1,0 +1,9 @@
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.6.1
+joblib==1.4.2
+confluent-kafka==2.8.0
+psycopg[binary]==3.2.6
+prometheus-client==0.21.1
+streamlit==1.43.2
+plotly==6.0.1

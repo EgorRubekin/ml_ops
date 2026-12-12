@@ -1,0 +1,7 @@
+version: 2
+sources:
+  - name: raw
+    schema: transactions_db
+    tables:
+      - name: transactions
+        description: Размеченные транзакции из Kafka

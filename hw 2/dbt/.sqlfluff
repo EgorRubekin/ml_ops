@@ -1,0 +1,9 @@
+[sqlfluff]
+dialect = clickhouse
+templater = dbt
+ignore = parsing
+max_line_length = 140
+exclude_rules = LT01,LT02,LT09,CP01,CP02,AL03,ST06,CP03,RF04
+[sqlfluff:templater:dbt]
+project_dir = .
+profiles_dir = .
