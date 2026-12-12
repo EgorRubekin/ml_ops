@@ -1,0 +1,95 @@
+apiVersion: 1
+groups:
+- orgId: 1
+  name: Fraud alerts
+  folder: Fraud
+  interval: 10s
+  rules:
+  - uid: high-fraud
+    title: Fraud rate above 25%
+    condition: C
+    for: 15s
+    noDataState: NoData
+    execErrState: Error
+    annotations:
+      summary: Fraud rate above 25%
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: prom
+      model:
+        refId: A
+        expr: rate(fraud_flagged_total[1m])/clamp_min(rate(fraud_processed_total[1m]),0.001)
+          > bool 0.25
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        type: threshold
+        expression: A
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0
+          operator:
+            type: and
+          reducer:
+            type: last
+            params: []
+          type: query
+          query:
+            params:
+            - C
+  - uid: flow-stopped
+    title: No transactions for 60 seconds
+    condition: C
+    for: 15s
+    noDataState: NoData
+    execErrState: Error
+    annotations:
+      summary: No transactions for 60 seconds
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: prom
+      model:
+        refId: A
+        expr: (time()-fraud_last_processed_timestamp_seconds > bool 60) * (fraud_last_processed_timestamp_seconds
+          > bool 0)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        type: threshold
+        expression: A
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0
+          operator:
+            type: and
+          reducer:
+            type: last
+            params: []
+          type: query
+          query:
+            params:
+            - C
