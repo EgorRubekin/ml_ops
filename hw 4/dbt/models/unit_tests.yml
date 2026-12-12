@@ -1,0 +1,19 @@
+version: 2
+unit_tests:
+  - name: bucket_boundaries
+    model: stg_bucket_probe
+    given:
+      - input: ref('bucket_cases')
+        rows:
+          - {amount: 0}
+          - {amount: 99.99}
+          - {amount: 100}
+          - {amount: 499.99}
+          - {amount: 500}
+    expect:
+      rows:
+        - {amount: 0, amount_bucket: SMALL}
+        - {amount: 99.99, amount_bucket: SMALL}
+        - {amount: 100, amount_bucket: MEDIUM}
+        - {amount: 499.99, amount_bucket: MEDIUM}
+        - {amount: 500, amount_bucket: LARGE}

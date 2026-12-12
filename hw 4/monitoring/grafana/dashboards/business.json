@@ -1,0 +1,186 @@
+{
+  "uid": "business",
+  "title": "Бизнес и версии моделей",
+  "schemaVersion": 40,
+  "version": 1,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Скоры и фрод по версии",
+      "type": "table",
+      "datasource": {
+        "type": "postgres",
+        "uid": "pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "rawSql": "SELECT model_version,count(*) AS scores,avg(fraud_flag::float) AS fraud_rate FROM scores GROUP BY 1",
+          "format": "table",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 2,
+      "title": "Плотность скоров",
+      "type": "barchart",
+      "datasource": {
+        "type": "postgres",
+        "uid": "pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "rawSql": "SELECT floor(score*20)/20 AS score_bin,count(*)::float/(sum(count(*)) OVER()*0.05) AS density FROM scores WHERE us_state IN (${state:sqlstring}) AND merch IN (${merchant:sqlstring}) AND $__timeFilter(recorded_at) GROUP BY 1 ORDER BY 1",
+          "format": "table",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 3,
+      "title": "TPS выбранного сегмента",
+      "type": "timeseries",
+      "datasource": {
+        "type": "postgres",
+        "uid": "pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "rawSql": "SELECT date_trunc('second',recorded_at) AS time,count(*) AS tps FROM scores WHERE us_state IN (${state:sqlstring}) AND merch IN (${merchant:sqlstring}) AND $__timeFilter(recorded_at) GROUP BY 1 ORDER BY 1",
+          "format": "table",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 4,
+      "title": "Доля фрода по категории в последних 1000",
+      "type": "barchart",
+      "datasource": {
+        "type": "postgres",
+        "uid": "pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "rawSql": "SELECT cat_id,avg(fraud_flag::float) AS fraud_rate FROM (SELECT * FROM scores ORDER BY recorded_at DESC LIMIT 1000) t GROUP BY 1 ORDER BY 2 DESC",
+          "format": "table",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 5,
+      "title": "Сумма подозрительных операций по штату",
+      "type": "barchart",
+      "datasource": {
+        "type": "postgres",
+        "uid": "pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "rawSql": "SELECT us_state,sum(amount) AS flagged_amount FROM scores WHERE fraud_flag=1 AND us_state IN (${state:sqlstring}) AND merch IN (${merchant:sqlstring}) AND $__timeFilter(recorded_at) GROUP BY 1 ORDER BY 2 DESC",
+          "format": "table",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    }
+  ],
+  "tags": [
+    "homework"
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "state",
+        "label": "Штат",
+        "type": "query",
+        "datasource": {
+          "uid": "pg",
+          "type": "postgres"
+        },
+        "query": "SELECT DISTINCT us_state FROM scores ORDER BY 1",
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true
+      },
+      {
+        "name": "merchant",
+        "label": "Мерчант",
+        "type": "query",
+        "datasource": {
+          "uid": "pg",
+          "type": "postgres"
+        },
+        "query": "SELECT DISTINCT merch FROM scores ORDER BY 1",
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true
+      }
+    ]
+  }
+}
