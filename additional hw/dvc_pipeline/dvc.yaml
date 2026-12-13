@@ -1,0 +1,13 @@
+stages:
+  preprocess:
+    cmd: PYTHONPATH=.. python ../scripts/preprocess.py --input ../data/raw_demo.csv --output-dir data --cutoff ${split.test_cutoff_date}
+    deps:
+      - ../scripts/preprocess.py
+      - ../training/contract.py
+      - ../data/raw_demo.csv
+    params:
+      - split.test_cutoff_date
+    outs:
+      - data/train_fraud.parquet
+      - data/test_fraud.parquet
+      - ../feature_store/data/customer_features.parquet

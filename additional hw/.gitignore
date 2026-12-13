@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+mlruns/
+mlartifacts/
+*.db
+.dvc/cache/
+feature_store/data/
+dvc_pipeline/data/
