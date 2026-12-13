@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="2484pt" height="501pt"
+ viewBox="0.00 0.00 2484.00 501.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 479.16)">
+<title>Containers</title>
+<polygon fill="white" stroke="none" points="-21.6,21.6 -21.6,-479.16 2462,-479.16 2462,21.6 -21.6,21.6"/>
+<text xml:space="preserve" text-anchor="middle" x="1220.2" y="-435.56" font-family="Arial" font-size="20.00">C4 Containers — система подбора категории</text>
+<g id="clust1" class="cluster">
+<title>cluster_system</title>
+<polygon fill="white" stroke="#94a3b8" points="393.14,-85.56 393.14,-417.56 2432.4,-417.56 2432.4,-85.56 393.14,-85.56"/>
+<text xml:space="preserve" text-anchor="middle" x="1412.77" y="-395.56" font-family="Arial" font-size="20.00">Система подбора категории [Software System]</text>
+</g>
+<g id="node1" class="node">
+<title>Browser</title>
+<path fill="#eeeeee" stroke="#6483a6" d="M129.5,-256.12C129.5,-256.12 15.61,-256.12 15.61,-256.12 9.61,-256.12 3.61,-250.12 3.61,-244.12 3.61,-244.12 3.61,-211 3.61,-211 3.61,-205 9.61,-199 15.61,-199 15.61,-199 129.5,-199 129.5,-199 135.5,-199 141.5,-205 141.5,-211 141.5,-211 141.5,-244.12 141.5,-244.12 141.5,-250.12 135.5,-256.12 129.5,-256.12"/>
+<text xml:space="preserve" text-anchor="middle" x="72.55" y="-231.46" font-family="Arial" font-size="13.00">Форма объявления</text>
+<text xml:space="preserve" text-anchor="middle" x="72.55" y="-215.86" font-family="Arial" font-size="13.00">[External Web UI]</text>
+</g>
+<g id="node4" class="node">
+<title>API</title>
+<path fill="#eaf2ff" stroke="#6483a6" d="M620.94,-217.92C620.94,-217.92 413.14,-217.92 413.14,-217.92 407.14,-217.92 401.14,-211.92 401.14,-205.92 401.14,-205.92 401.14,-157.2 401.14,-157.2 401.14,-151.2 407.14,-145.2 413.14,-145.2 413.14,-145.2 620.94,-145.2 620.94,-145.2 626.94,-145.2 632.94,-151.2 632.94,-157.2 632.94,-157.2 632.94,-205.92 632.94,-205.92 632.94,-211.92 626.94,-217.92 620.94,-217.92"/>
+<text xml:space="preserve" text-anchor="middle" x="517.04" y="-193.26" font-family="Arial" font-size="13.00">Category API</text>
+<text xml:space="preserve" text-anchor="middle" x="517.04" y="-177.66" font-family="Arial" font-size="13.00">[Python / FastAPI]</text>
+<text xml:space="preserve" text-anchor="middle" x="517.04" y="-162.06" font-family="Arial" font-size="13.00">Валидация, порог, запасной путь</text>
+</g>
+<g id="edge1" class="edge">
+<title>Browser&#45;&gt;API</title>
+<path fill="none" stroke="#475569" d="M141.72,-220.47C207.59,-213.63 308.97,-203.09 389.62,-194.7"/>
+<polygon fill="#475569" stroke="#475569" points="389.77,-198.21 399.35,-193.69 389.04,-191.24 389.77,-198.21"/>
+<text xml:space="preserve" text-anchor="middle" x="273.13" y="-219.74" font-family="Arial" font-size="11.00">HTTPS: текст и выбранная категория</text>
+</g>
+<g id="node2" class="node">
+<title>Taxonomy</title>
+<path fill="#eeeeee" stroke="#6483a6" d="M133.11,-156.12C133.11,-156.12 12,-156.12 12,-156.12 6,-156.12 0,-150.12 0,-144.12 0,-144.12 0,-111 0,-111 0,-105 6,-99 12,-99 12,-99 133.11,-99 133.11,-99 139.11,-99 145.11,-105 145.11,-111 145.11,-111 145.11,-144.12 145.11,-144.12 145.11,-150.12 139.11,-156.12 133.11,-156.12"/>
+<text xml:space="preserve" text-anchor="middle" x="72.55" y="-131.46" font-family="Arial" font-size="13.00">Каталог категорий</text>
+<text xml:space="preserve" text-anchor="middle" x="72.55" y="-115.86" font-family="Arial" font-size="13.00">[External System]</text>
+</g>
+<g id="edge4" class="edge">
+<title>Taxonomy&#45;&gt;API</title>
+<path fill="none" stroke="#475569" d="M145.51,-126.35C206.28,-126.41 295.42,-129.03 372.14,-141.36 377.84,-142.28 383.63,-143.33 389.46,-144.51"/>
+<polygon fill="#475569" stroke="#475569" points="388.71,-147.93 399.22,-146.58 390.16,-141.08 388.71,-147.93"/>
+<text xml:space="preserve" text-anchor="middle" x="273.13" y="-144.66" font-family="Arial" font-size="11.00">HTTP: валидные category_id</text>
+</g>
+<g id="node3" class="node">
+<title>Listing</title>
+<path fill="#eeeeee" stroke="#6483a6" d="M1054.89,-57.12C1054.89,-57.12 933.78,-57.12 933.78,-57.12 927.78,-57.12 921.78,-51.12 921.78,-45.12 921.78,-45.12 921.78,-12 921.78,-12 921.78,-6 927.78,0 933.78,0 933.78,0 1054.89,0 1054.89,0 1060.89,0 1066.89,-6 1066.89,-12 1066.89,-12 1066.89,-45.12 1066.89,-45.12 1066.89,-51.12 1060.89,-57.12 1054.89,-57.12"/>
+<text xml:space="preserve" text-anchor="middle" x="994.33" y="-32.46" font-family="Arial" font-size="13.00">Сервис объявлений</text>
+<text xml:space="preserve" text-anchor="middle" x="994.33" y="-16.86" font-family="Arial" font-size="13.00">[External System]</text>
+</g>
+<g id="edge5" class="edge">
+<title>API&#45;&gt;Browser</title>
+<path fill="none" stroke="#475569" d="M400.99,-167.13C333.96,-162.02 248.28,-161.19 174.11,-178.36 159.78,-181.68 145.13,-187.34 131.6,-193.66"/>
+<polygon fill="#475569" stroke="#475569" points="130.31,-190.4 122.86,-197.93 133.38,-196.69 130.31,-190.4"/>
+<text xml:space="preserve" text-anchor="middle" x="273.13" y="-181.66" font-family="Arial" font-size="11.00">Рекомендация или ручной каталог</text>
+</g>
+<g id="edge6" class="edge">
+<title>API&#45;&gt;Listing</title>
+<path fill="none" stroke="#475569" d="M554.52,-144.79C581.71,-119.76 621.06,-88.21 661.94,-71.36 741.95,-38.37 841.26,-29.3 910.2,-27.47"/>
+<polygon fill="#475569" stroke="#475569" points="909.98,-30.97 919.91,-27.26 909.83,-23.98 909.98,-30.97"/>
+<text xml:space="preserve" text-anchor="middle" x="751.17" y="-74.66" font-family="Arial" font-size="11.00">HTTP: подтверждённая категория</text>
+</g>
+<g id="node5" class="node">
+<title>ML</title>
+<path fill="#eaf2ff" stroke="#6483a6" d="M2412.4,-272.92C2412.4,-272.92 2208.21,-272.92 2208.21,-272.92 2202.21,-272.92 2196.21,-266.92 2196.21,-260.92 2196.21,-260.92 2196.21,-212.2 2196.21,-212.2 2196.21,-206.2 2202.21,-200.2 2208.21,-200.2 2208.21,-200.2 2412.4,-200.2 2412.4,-200.2 2418.4,-200.2 2424.4,-206.2 2424.4,-212.2 2424.4,-212.2 2424.4,-260.92 2424.4,-260.92 2424.4,-266.92 2418.4,-272.92 2412.4,-272.92"/>
+<text xml:space="preserve" text-anchor="middle" x="2310.31" y="-248.26" font-family="Arial" font-size="13.00">Category scorer</text>
+<text xml:space="preserve" text-anchor="middle" x="2310.31" y="-232.66" font-family="Arial" font-size="13.00">[Python / ONNX Runtime]</text>
+<text xml:space="preserve" text-anchor="middle" x="2310.31" y="-217.06" font-family="Arial" font-size="13.00">Текст → вероятности категорий</text>
+</g>
+<g id="edge2" class="edge">
+<title>API&#45;&gt;ML</title>
+<path fill="none" stroke="#475569" d="M633.15,-153.52C701.37,-138.35 789.78,-121.19 869.41,-113.56 1184.69,-83.33 1820.82,-139.77 2017.78,-168.56 2073.11,-176.65 2133.44,-189.95 2184.78,-202.66"/>
+<polygon fill="#475569" stroke="#475569" points="2183.91,-206.05 2194.46,-205.07 2185.61,-199.26 2183.91,-206.05"/>
+<text xml:space="preserve" text-anchor="middle" x="1479.58" y="-129.09" font-family="Arial" font-size="11.00">gRPC: title, description; timeout 200 ms</text>
+</g>
+<g id="node6" class="node">
+<title>DB</title>
+<path fill="#eaf2ff" stroke="#6483a6" d="M1119.26,-222.47C1119.26,-227.48 1063.27,-231.56 994.33,-231.56 925.4,-231.56 869.41,-227.48 869.41,-222.47 869.41,-222.47 869.41,-140.66 869.41,-140.66 869.41,-135.64 925.4,-131.56 994.33,-131.56 1063.27,-131.56 1119.26,-135.64 1119.26,-140.66 1119.26,-140.66 1119.26,-222.47 1119.26,-222.47"/>
+<path fill="none" stroke="#6483a6" d="M1119.26,-222.47C1119.26,-217.45 1063.27,-213.38 994.33,-213.38 925.4,-213.38 869.41,-217.45 869.41,-222.47"/>
+<text xml:space="preserve" text-anchor="middle" x="994.33" y="-193.26" font-family="Arial" font-size="13.00">Журнал решений</text>
+<text xml:space="preserve" text-anchor="middle" x="994.33" y="-177.66" font-family="Arial" font-size="13.00">[PostgreSQL]</text>
+<text xml:space="preserve" text-anchor="middle" x="994.33" y="-162.06" font-family="Arial" font-size="13.00">Текст, версия, рекомендация, выбор</text>
+</g>
+<g id="edge7" class="edge">
+<title>API&#45;&gt;DB</title>
+<path fill="none" stroke="#475569" d="M633.4,-181.56C701.08,-181.56 786.94,-181.56 857.83,-181.56"/>
+<polygon fill="#475569" stroke="#475569" points="857.56,-185.06 867.56,-181.56 857.56,-178.06 857.56,-185.06"/>
+<text xml:space="preserve" text-anchor="middle" x="751.17" y="-184.86" font-family="Arial" font-size="11.00">SQL: решение и выбор продавца</text>
+</g>
+<g id="node7" class="node">
+<title>Queue</title>
+<path fill="#eaf2ff" stroke="#6483a6" d="M1063.92,-339.92C1063.92,-339.92 924.75,-339.92 924.75,-339.92 918.75,-339.92 912.75,-333.92 912.75,-327.92 912.75,-327.92 912.75,-279.2 912.75,-279.2 912.75,-273.2 918.75,-267.2 924.75,-267.2 924.75,-267.2 1063.92,-267.2 1063.92,-267.2 1069.92,-267.2 1075.92,-273.2 1075.92,-279.2 1075.92,-279.2 1075.92,-327.92 1075.92,-327.92 1075.92,-333.92 1069.92,-339.92 1063.92,-339.92"/>
+<text xml:space="preserve" text-anchor="middle" x="994.33" y="-315.26" font-family="Arial" font-size="13.00">Поток обратной связи</text>
+<text xml:space="preserve" text-anchor="middle" x="994.33" y="-299.66" font-family="Arial" font-size="13.00">[Kafka]</text>
+<text xml:space="preserve" text-anchor="middle" x="994.33" y="-284.06" font-family="Arial" font-size="13.00">События с event_id</text>
+</g>
+<g id="edge8" class="edge">
+<title>API&#45;&gt;Queue</title>
+<path fill="none" stroke="#475569" d="M633.4,-211.17C715.76,-232.31 825.06,-260.37 901.52,-279.99"/>
+<polygon fill="#475569" stroke="#475569" points="900.53,-283.35 911.09,-282.45 902.27,-276.57 900.53,-283.35"/>
+<text xml:space="preserve" text-anchor="middle" x="751.17" y="-267.4" font-family="Arial" font-size="11.00">Kafka: category_confirmed</text>
+</g>
+<g id="edge3" class="edge">
+<title>ML&#45;&gt;API</title>
+<path fill="none" stroke="#475569" d="M2195.94,-267.74C2142.33,-281.26 2077.18,-295.94 2017.78,-304.56 1553.9,-371.84 1110.48,-397.67 869.41,-357.56 773.27,-341.57 748.38,-331.57 661.94,-286.56 629.55,-269.7 596.42,-246.05 570.13,-225.47"/>
+<polygon fill="#475569" stroke="#475569" points="572.33,-222.74 562.32,-219.27 567.98,-228.23 572.33,-222.74"/>
+<text xml:space="preserve" text-anchor="middle" x="1479.58" y="-374.28" font-family="Arial" font-size="11.00">top&#45;3, вероятности, model_version</text>
+</g>
+<g id="node8" class="node">
+<title>Trainer</title>
+<path fill="#eaf2ff" stroke="#6483a6" d="M1583.48,-272.92C1583.48,-272.92 1375.68,-272.92 1375.68,-272.92 1369.68,-272.92 1363.68,-266.92 1363.68,-260.92 1363.68,-260.92 1363.68,-212.2 1363.68,-212.2 1363.68,-206.2 1369.68,-200.2 1375.68,-200.2 1375.68,-200.2 1583.48,-200.2 1583.48,-200.2 1589.48,-200.2 1595.48,-206.2 1595.48,-212.2 1595.48,-212.2 1595.48,-260.92 1595.48,-260.92 1595.48,-266.92 1589.48,-272.92 1583.48,-272.92"/>
+<text xml:space="preserve" text-anchor="middle" x="1479.58" y="-248.26" font-family="Arial" font-size="13.00">Переобучение</text>
+<text xml:space="preserve" text-anchor="middle" x="1479.58" y="-232.66" font-family="Arial" font-size="13.00">[Airflow + Python]</text>
+<text xml:space="preserve" text-anchor="middle" x="1479.58" y="-217.06" font-family="Arial" font-size="13.00">Проверка качества и публикация</text>
+</g>
+<g id="edge10" class="edge">
+<title>DB&#45;&gt;Trainer</title>
+<path fill="none" stroke="#475569" d="M1119.72,-189.91C1184.04,-194.88 1263.73,-202.05 1334.68,-211.36 1340.35,-212.1 1346.14,-212.91 1351.98,-213.77"/>
+<polygon fill="#475569" stroke="#475569" points="1351.35,-217.21 1361.76,-215.24 1352.4,-210.29 1351.35,-217.21"/>
+<text xml:space="preserve" text-anchor="middle" x="1241.47" y="-214.66" font-family="Arial" font-size="11.00">Размеченная история для проверки</text>
+</g>
+<g id="edge9" class="edge">
+<title>Queue&#45;&gt;Trainer</title>
+<path fill="none" stroke="#475569" d="M1076.22,-292.35C1151.51,-281.91 1264.91,-266.18 1352.15,-254.09"/>
+<polygon fill="#475569" stroke="#475569" points="1352.54,-257.57 1361.97,-252.73 1351.58,-250.63 1352.54,-257.57"/>
+<text xml:space="preserve" text-anchor="middle" x="1241.47" y="-285.19" font-family="Arial" font-size="11.00">Батч обратной связи</text>
+</g>
+<g id="node9" class="node">
+<title>Registry</title>
+<path fill="#eaf2ff" stroke="#6483a6" d="M2017.78,-277.47C2017.78,-282.48 1972.31,-286.56 1916.33,-286.56 1860.35,-286.56 1814.88,-282.48 1814.88,-277.47 1814.88,-277.47 1814.88,-195.66 1814.88,-195.66 1814.88,-190.64 1860.35,-186.56 1916.33,-186.56 1972.31,-186.56 2017.78,-190.64 2017.78,-195.66 2017.78,-195.66 2017.78,-277.47 2017.78,-277.47"/>
+<path fill="none" stroke="#6483a6" d="M2017.78,-277.47C2017.78,-272.45 1972.31,-268.38 1916.33,-268.38 1860.35,-268.38 1814.88,-272.45 1814.88,-277.47"/>
+<text xml:space="preserve" text-anchor="middle" x="1916.33" y="-248.26" font-family="Arial" font-size="13.00">Реестр моделей</text>
+<text xml:space="preserve" text-anchor="middle" x="1916.33" y="-232.66" font-family="Arial" font-size="13.00">[S3 + JSON manifest]</text>
+<text xml:space="preserve" text-anchor="middle" x="1916.33" y="-217.06" font-family="Arial" font-size="13.00">Модель и версия таксономии</text>
+</g>
+<g id="edge11" class="edge">
+<title>Trainer&#45;&gt;Registry</title>
+<path fill="none" stroke="#475569" d="M1595.94,-236.56C1660.14,-236.56 1739.68,-236.56 1803.32,-236.56"/>
+<polygon fill="#475569" stroke="#475569" points="1803.09,-240.06 1813.09,-236.56 1803.09,-233.06 1803.09,-240.06"/>
+<text xml:space="preserve" text-anchor="middle" x="1705.18" y="-239.86" font-family="Arial" font-size="11.00">S3: кандидат после quality gate</text>
+</g>
+<g id="edge12" class="edge">
+<title>Registry&#45;&gt;ML</title>
+<path fill="none" stroke="#475569" d="M2018.27,-236.56C2068.99,-236.56 2130.92,-236.56 2184.59,-236.56"/>
+<polygon fill="#475569" stroke="#475569" points="2184.39,-240.06 2194.39,-236.56 2184.39,-233.06 2184.39,-240.06"/>
+<text xml:space="preserve" text-anchor="middle" x="2107" y="-239.86" font-family="Arial" font-size="11.00">Модель, hash и manifest</text>
+</g>
+</g>
+</svg>

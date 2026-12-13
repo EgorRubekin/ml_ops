@@ -1,0 +1,31 @@
+digraph BPMN {
+rankdir=LR;
+graph [bgcolor="white",fontname="Arial",pad="0.3",nodesep="0.5",ranksep="0.8"]; node [shape=box,style="rounded,filled",fillcolor="#eaf2ff",color="#6483a6",fontname="Arial",fontsize=13,margin="0.18"]; edge [fontname="Arial",fontsize=11,color="#475569"];
+label="BPMN — подбор категории автозапчасти при создании объявления";labelloc=t;fontsize=20;
+subgraph cluster_seller {label="Продавец и форма объявления";color="#94a3b8";
+start [label="",shape=circle,width=.25,fillcolor="white"];
+draft [label="Ввести заголовок\nи описание"];
+recommend [label="Показать рекомендацию"];
+manual [label="Выбрать категорию\nиз каталога"];
+confirm [label="Подтвердить категорию"];
+}
+subgraph cluster_platform {label="Category API и сервис объявлений";color="#94a3b8";
+validate [label="Проверить текст\nи таксономию"];
+save [label="Сохранить категорию\nв сервисе объявлений"];
+}
+subgraph cluster_ml {label="ML контур";color="#94a3b8";
+score [label="Вызвать Category scorer"];
+gate [label="p1 ≥ 0.85\nи p1 − p2 ≥ 0.15?",shape=diamond];
+timeout [label="200 ms\nили ошибка",shape=circle,style="dashed,filled",fillcolor="#fff0ee"];
+feedback [label="Записать category_confirmed\nдля следующего обучения"];
+end [label="Категория сохранена",shape=doublecircle,fillcolor="white"];
+}
+start -> draft -> validate -> score -> gate;
+gate -> recommend [label="Да"];
+gate -> manual [label="Нет"];
+score -> timeout [style=dashed,arrowhead=none,label="Boundary event"];
+timeout -> manual [label="Запасной путь"];
+recommend -> confirm [label="Принять или исправить"];
+manual -> confirm;
+confirm -> save -> feedback -> end;
+}

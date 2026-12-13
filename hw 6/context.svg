@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="1109pt" height="246pt"
+ viewBox="0.00 0.00 1109.00 246.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 224.41)">
+<title>Context</title>
+<polygon fill="white" stroke="none" points="-21.6,21.6 -21.6,-224.41 1086.92,-224.41 1086.92,21.6 -21.6,21.6"/>
+<text xml:space="preserve" text-anchor="middle" x="532.66" y="-180.81" font-family="Arial" font-size="20.00">C4 System Context — Авито — подбор категории автозапчасти</text>
+<g id="node1" class="node">
+<title>Seller</title>
+<path fill="#dae9f7" stroke="#6483a6" d="M102.41,-165.12C102.41,-165.12 42.7,-165.12 42.7,-165.12 36.7,-165.12 30.7,-159.12 30.7,-153.12 30.7,-153.12 30.7,-120 30.7,-120 30.7,-114 36.7,-108 42.7,-108 42.7,-108 102.41,-108 102.41,-108 108.41,-108 114.41,-114 114.41,-120 114.41,-120 114.41,-153.12 114.41,-153.12 114.41,-159.12 108.41,-165.12 102.41,-165.12"/>
+<text xml:space="preserve" text-anchor="middle" x="72.55" y="-140.46" font-family="Arial" font-size="13.00">Продавец</text>
+<text xml:space="preserve" text-anchor="middle" x="72.55" y="-124.86" font-family="Arial" font-size="13.00">[Person]</text>
+</g>
+<g id="node2" class="node">
+<title>System</title>
+<path fill="#bcd6f2" stroke="#6483a6" d="M731.02,-145.92C731.02,-145.92 447.38,-145.92 447.38,-145.92 441.38,-145.92 435.38,-139.92 435.38,-133.92 435.38,-133.92 435.38,-85.2 435.38,-85.2 435.38,-79.2 441.38,-73.2 447.38,-73.2 447.38,-73.2 731.02,-73.2 731.02,-73.2 737.02,-73.2 743.02,-79.2 743.02,-85.2 743.02,-85.2 743.02,-133.92 743.02,-133.92 743.02,-139.92 737.02,-145.92 731.02,-145.92"/>
+<text xml:space="preserve" text-anchor="middle" x="589.2" y="-121.26" font-family="Arial" font-size="13.00">Система подбора категории</text>
+<text xml:space="preserve" text-anchor="middle" x="589.2" y="-105.66" font-family="Arial" font-size="13.00">[Software System]</text>
+<text xml:space="preserve" text-anchor="middle" x="589.2" y="-90.06" font-family="Arial" font-size="13.00">Предлагает категорию по тексту объявления</text>
+</g>
+<g id="edge1" class="edge">
+<title>Seller&#45;&gt;System</title>
+<path fill="none" stroke="#475569" d="M114.52,-143.57C132.71,-146.35 154.42,-149.2 174.11,-150.56 277.09,-157.69 303.78,-161.98 406.38,-150.56 412.51,-149.88 418.73,-149.07 425.01,-148.16"/>
+<polygon fill="#475569" stroke="#475569" points="425.49,-151.62 434.84,-146.64 424.42,-144.71 425.49,-151.62"/>
+<text xml:space="preserve" text-anchor="middle" x="290.24" y="-160.91" font-family="Arial" font-size="11.00">Заголовок и описание</text>
+</g>
+<g id="edge3" class="edge">
+<title>Seller&#45;&gt;System</title>
+<path fill="none" stroke="#475569" d="M114.8,-134.4C181.15,-130.92 315.13,-123.89 423.67,-118.19"/>
+<polygon fill="#475569" stroke="#475569" points="423.78,-121.69 433.58,-117.67 423.41,-114.7 423.78,-121.69"/>
+<text xml:space="preserve" text-anchor="middle" x="290.24" y="-134.03" font-family="Arial" font-size="11.00">Подтверждённая категория</text>
+</g>
+<g id="edge2" class="edge">
+<title>System&#45;&gt;Seller</title>
+<path fill="none" stroke="#475569" d="M435.02,-74.69C355.95,-62.61 258.6,-57.01 174.11,-79.36 156.26,-84.08 138.27,-92.79 122.53,-102.01"/>
+<polygon fill="#475569" stroke="#475569" points="121.06,-98.8 114.34,-107 124.7,-104.78 121.06,-98.8"/>
+<text xml:space="preserve" text-anchor="middle" x="290.24" y="-82.66" font-family="Arial" font-size="11.00">Рекомендация или ручной выбор</text>
+</g>
+<g id="node3" class="node">
+<title>Listing</title>
+<path fill="#eeeeee" stroke="#6483a6" d="M1053.32,-138.12C1053.32,-138.12 932.21,-138.12 932.21,-138.12 926.21,-138.12 920.21,-132.12 920.21,-126.12 920.21,-126.12 920.21,-93 920.21,-93 920.21,-87 926.21,-81 932.21,-81 932.21,-81 1053.32,-81 1053.32,-81 1059.32,-81 1065.32,-87 1065.32,-93 1065.32,-93 1065.32,-126.12 1065.32,-126.12 1065.32,-132.12 1059.32,-138.12 1053.32,-138.12"/>
+<text xml:space="preserve" text-anchor="middle" x="992.76" y="-113.46" font-family="Arial" font-size="13.00">Сервис объявлений</text>
+<text xml:space="preserve" text-anchor="middle" x="992.76" y="-97.86" font-family="Arial" font-size="13.00">[External System]</text>
+</g>
+<g id="edge4" class="edge">
+<title>System&#45;&gt;Listing</title>
+<path fill="none" stroke="#475569" d="M743.45,-109.56C799.42,-109.56 860.62,-109.56 908.26,-109.56"/>
+<polygon fill="#475569" stroke="#475569" points="908.24,-113.06 918.24,-109.56 908.24,-106.06 908.24,-113.06"/>
+<text xml:space="preserve" text-anchor="middle" x="831.61" y="-112.86" font-family="Arial" font-size="11.00">Категория объявления</text>
+</g>
+<g id="node4" class="node">
+<title>Taxonomy</title>
+<path fill="#eeeeee" stroke="#6483a6" d="M133.11,-57.12C133.11,-57.12 12,-57.12 12,-57.12 6,-57.12 0,-51.12 0,-45.12 0,-45.12 0,-12 0,-12 0,-6 6,0 12,0 12,0 133.11,0 133.11,0 139.11,0 145.11,-6 145.11,-12 145.11,-12 145.11,-45.12 145.11,-45.12 145.11,-51.12 139.11,-57.12 133.11,-57.12"/>
+<text xml:space="preserve" text-anchor="middle" x="72.55" y="-32.46" font-family="Arial" font-size="13.00">Каталог категорий</text>
+<text xml:space="preserve" text-anchor="middle" x="72.55" y="-16.86" font-family="Arial" font-size="13.00">[External System]</text>
+</g>
+<g id="edge5" class="edge">
+<title>Taxonomy&#45;&gt;System</title>
+<path fill="none" stroke="#475569" d="M145.41,-25.13C213.35,-23.39 317.78,-24.61 406.38,-42.36 435.93,-48.28 467.06,-58.28 495.04,-68.79"/>
+<polygon fill="#475569" stroke="#475569" points="493.6,-71.98 504.19,-72.29 496.1,-65.45 493.6,-71.98"/>
+<text xml:space="preserve" text-anchor="middle" x="290.24" y="-45.66" font-family="Arial" font-size="11.00">Допустимые категории и версия таксономии</text>
+</g>
+</g>
+</svg>

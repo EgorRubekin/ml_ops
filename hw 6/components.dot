@@ -1,0 +1,22 @@
+digraph Components {
+rankdir=LR;
+graph [bgcolor="white",fontname="Arial",pad="0.3",nodesep="0.5",ranksep="0.8"]; node [shape=box,style="rounded,filled",fillcolor="#eaf2ff",color="#6483a6",fontname="Arial",fontsize=13,margin="0.18"]; edge [fontname="Arial",fontsize=11,color="#475569"];
+label="C4 Components — контейнер Category scorer";labelloc=t;fontsize=20;
+API [label="Category API\n[External container]",fillcolor="#eeeeee"];
+Registry [label="Реестр моделей\n[External container]",fillcolor="#eeeeee"];
+subgraph cluster_scorer {
+label="Category scorer [Python / ONNX Runtime]";color="#94a3b8";
+Contract [label="Request validator\n[Component]\nПроверить поля и длину текста"];
+Text [label="Text features\n[Component]\nНормализация и токенизация"];
+Loader [label="Version loader\n[Component]\nПроверить hash и таксономию\nАтомарно заменить активную модель"];
+Inference [label="Model runner\n[Component]\nРассчитать вероятности"];
+Output [label="Response assembler\n[Component]\nTop-3 и версия модели"];
+Contract -> Text [label="Валидный текст"];
+Text -> Inference [label="Тензоры признаков"];
+Loader -> Inference [label="Снимок активной модели"];
+Inference -> Output [label="Вектор вероятностей"];
+}
+API -> Contract [label="title, description, taxonomy_version"];
+Registry -> Loader [label="Артефакт и manifest"];
+Output -> API [label="Top-3, p1, p2, model_version"];
+}

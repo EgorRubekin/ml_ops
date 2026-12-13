@@ -1,0 +1,14 @@
+digraph Context {
+rankdir=LR;
+graph [bgcolor="white",fontname="Arial",pad="0.3",nodesep="0.5",ranksep="0.8"]; node [shape=box,style="rounded,filled",fillcolor="#eaf2ff",color="#6483a6",fontname="Arial",fontsize=13,margin="0.18"]; edge [fontname="Arial",fontsize=11,color="#475569"];
+label="C4 System Context — Авито — подбор категории автозапчасти";labelloc=t;fontsize=20;
+Seller [label="Продавец\n[Person]",fillcolor="#dae9f7"];
+System [label="Система подбора категории\n[Software System]\nПредлагает категорию по тексту объявления",fillcolor="#bcd6f2"];
+Listing [label="Сервис объявлений\n[External System]",fillcolor="#eeeeee"];
+Taxonomy [label="Каталог категорий\n[External System]",fillcolor="#eeeeee"];
+Seller -> System [label="Заголовок и описание"];
+System -> Seller [label="Рекомендация или ручной выбор"];
+Seller -> System [label="Подтверждённая категория"];
+System -> Listing [label="Категория объявления"];
+Taxonomy -> System [label="Допустимые категории и версия таксономии"];
+}

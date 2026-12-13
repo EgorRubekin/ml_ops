@@ -1,0 +1,29 @@
+digraph Containers {
+rankdir=LR;
+graph [bgcolor="white",fontname="Arial",pad="0.3",nodesep="0.5",ranksep="0.8"]; node [shape=box,style="rounded,filled",fillcolor="#eaf2ff",color="#6483a6",fontname="Arial",fontsize=13,margin="0.18"]; edge [fontname="Arial",fontsize=11,color="#475569"];
+label="C4 Containers — система подбора категории";labelloc=t;fontsize=20;
+Browser [label="Форма объявления\n[External Web UI]",fillcolor="#eeeeee"];
+Taxonomy [label="Каталог категорий\n[External System]",fillcolor="#eeeeee"];
+Listing [label="Сервис объявлений\n[External System]",fillcolor="#eeeeee"];
+subgraph cluster_system {
+label="Система подбора категории [Software System]";color="#94a3b8";
+API [label="Category API\n[Python / FastAPI]\nВалидация, порог, запасной путь"];
+ML [label="Category scorer\n[Python / ONNX Runtime]\nТекст → вероятности категорий"];
+DB [label="Журнал решений\n[PostgreSQL]\nТекст, версия, рекомендация, выбор",shape=cylinder];
+Queue [label="Поток обратной связи\n[Kafka]\nСобытия с event_id"];
+Trainer [label="Переобучение\n[Airflow + Python]\nПроверка качества и публикация"];
+Registry [label="Реестр моделей\n[S3 + JSON manifest]\nМодель и версия таксономии",shape=cylinder];
+}
+Browser -> API [label="HTTPS: текст и выбранная категория"];
+API -> ML [label="gRPC: title, description; timeout 200 ms"];
+ML -> API [label="top-3, вероятности, model_version"];
+Taxonomy -> API [label="HTTP: валидные category_id"];
+API -> Browser [label="Рекомендация или ручной каталог"];
+API -> Listing [label="HTTP: подтверждённая категория"];
+API -> DB [label="SQL: решение и выбор продавца"];
+API -> Queue [label="Kafka: category_confirmed"];
+Queue -> Trainer [label="Батч обратной связи"];
+DB -> Trainer [label="Размеченная история для проверки"];
+Trainer -> Registry [label="S3: кандидат после quality gate"];
+Registry -> ML [label="Модель, hash и manifest"];
+}

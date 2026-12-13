@@ -1,0 +1,181 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="CategoryDefinitions" targetNamespace="https://example.org/category-reconstruction">
+  <bpmn:process id="CategoryProcess" name="Подбор категории автозапчасти при создании объявления" isExecutable="false">
+    <bpmn:laneSet id="lanes">
+      <bpmn:lane id="seller" name="Продавец и форма объявления">
+        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>draft</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>recommend</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>manual</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>confirm</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="platform" name="Category API и сервис объявлений">
+        <bpmn:flowNodeRef>validate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>save</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="ml" name="ML контур">
+        <bpmn:flowNodeRef>score</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>feedback</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>timeout</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>model_error</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start" name="Начать объявление" />
+    <bpmn:userTask id="draft" name="Ввести заголовок и описание" />
+    <bpmn:serviceTask id="validate" name="Проверить текст и таксономию" />
+    <bpmn:serviceTask id="score" name="Вызвать Category scorer" />
+    <bpmn:exclusiveGateway id="gate" name="p1 ≥ 0.85 и p1 − p2 ≥ 0.15?" default="f6" />
+    <bpmn:userTask id="recommend" name="Показать рекомендацию" />
+    <bpmn:userTask id="manual" name="Выбрать категорию из каталога" />
+    <bpmn:exclusiveGateway id="merge" name="" />
+    <bpmn:userTask id="confirm" name="Подтвердить категорию" />
+    <bpmn:serviceTask id="save" name="Сохранить категорию в сервисе объявлений" />
+    <bpmn:serviceTask id="feedback" name="Записать category_confirmed для следующего обучения" />
+    <bpmn:endEvent id="end" name="Категория сохранена" />
+    <bpmn:boundaryEvent id="timeout" name="Timeout 200 ms" attachedToRef="score" cancelActivity="true">
+      <bpmn:timerEventDefinition id="timer">
+        <bpmn:timeDuration>PT0.2S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="start" targetRef="draft" name="" />
+    <bpmn:sequenceFlow id="f2" sourceRef="draft" targetRef="validate" name="" />
+    <bpmn:sequenceFlow id="f3" sourceRef="validate" targetRef="score" name="" />
+    <bpmn:sequenceFlow id="f4" sourceRef="score" targetRef="gate" name="" />
+    <bpmn:sequenceFlow id="f5" sourceRef="gate" targetRef="recommend" name="Да" />
+    <bpmn:sequenceFlow id="f6" sourceRef="gate" targetRef="manual" name="Нет" />
+    <bpmn:sequenceFlow id="f7" sourceRef="timeout" targetRef="manual" name="Timeout" />
+    <bpmn:sequenceFlow id="f8" sourceRef="recommend" targetRef="merge" name="Принять или исправить" />
+    <bpmn:sequenceFlow id="f9" sourceRef="manual" targetRef="merge" name="Ручной выбор" />
+    <bpmn:sequenceFlow id="f10" sourceRef="merge" targetRef="confirm" name="" />
+    <bpmn:sequenceFlow id="f11" sourceRef="confirm" targetRef="save" name="" />
+    <bpmn:sequenceFlow id="f12" sourceRef="save" targetRef="feedback" name="" />
+    <bpmn:sequenceFlow id="f13" sourceRef="feedback" targetRef="end" name="" />
+    <bpmn:boundaryEvent id="model_error" name="Ошибка модели" attachedToRef="score" cancelActivity="true">
+      <bpmn:errorEventDefinition id="model_error_definition" />
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="f14" sourceRef="model_error" targetRef="manual" name="Ошибка" />
+  </bpmn:process>
+  <bpmn:collaboration id="collab">
+    <bpmn:participant id="pool" name="Авито — реконструкция процесса" processRef="CategoryProcess" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="diagram">
+    <bpmndi:BPMNPlane id="plane" bpmnElement="collab">
+      <bpmndi:BPMNShape id="pool_di" bpmnElement="pool" isHorizontal="true">
+        <dc:Bounds x="40" y="50" width="2340" height="760" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="seller_di" bpmnElement="seller" isHorizontal="true">
+        <dc:Bounds x="70" y="50" width="2310" height="260" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="platform_di" bpmnElement="platform" isHorizontal="true">
+        <dc:Bounds x="70" y="310" width="2310" height="250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ml_di" bpmnElement="ml" isHorizontal="true">
+        <dc:Bounds x="70" y="560" width="2310" height="250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_di" bpmnElement="start">
+        <dc:Bounds x="140" y="140" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="draft_di" bpmnElement="draft">
+        <dc:Bounds x="260" y="115" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="validate_di" bpmnElement="validate">
+        <dc:Bounds x="500" y="385" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="score_di" bpmnElement="score">
+        <dc:Bounds x="740" y="635" width="210" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gate_di" bpmnElement="gate">
+        <dc:Bounds x="1030" y="650" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="recommend_di" bpmnElement="recommend">
+        <dc:Bounds x="1220" y="95" width="190" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="manual_di" bpmnElement="manual">
+        <dc:Bounds x="1220" y="215" width="190" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="merge_di" bpmnElement="merge">
+        <dc:Bounds x="1510" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="confirm_di" bpmnElement="confirm">
+        <dc:Bounds x="1660" y="160" width="190" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="save_di" bpmnElement="save">
+        <dc:Bounds x="1900" y="385" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="feedback_di" bpmnElement="feedback">
+        <dc:Bounds x="1900" y="635" width="230" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_di" bpmnElement="end">
+        <dc:Bounds x="2250" y="655" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="timeout_di" bpmnElement="timeout">
+        <dc:Bounds x="900" y="700" width="30" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="176" y="158.0" />
+        <di:waypoint x="260" y="155.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="440" y="155.0" />
+        <di:waypoint x="500" y="425.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="680" y="425.0" />
+        <di:waypoint x="740" y="675.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="950" y="675.0" />
+        <di:waypoint x="1030" y="675.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="1080" y="675.0" />
+        <di:waypoint x="1220" y="135.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="1080" y="675.0" />
+        <di:waypoint x="1220" y="255.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7">
+        <di:waypoint x="930" y="715.0" />
+        <di:waypoint x="1220" y="255.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8">
+        <di:waypoint x="1410" y="135.0" />
+        <di:waypoint x="1510" y="200.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9">
+        <di:waypoint x="1410" y="255.0" />
+        <di:waypoint x="1510" y="200.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <di:waypoint x="1560" y="200.0" />
+        <di:waypoint x="1660" y="200.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <di:waypoint x="1850" y="200.0" />
+        <di:waypoint x="1900" y="425.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <di:waypoint x="2100" y="425.0" />
+        <di:waypoint x="1900" y="675.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
+        <di:waypoint x="2130" y="675.0" />
+        <di:waypoint x="2250" y="673.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="model_error_di" bpmnElement="model_error">
+        <dc:Bounds x="835" y="700" width="30" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14">
+        <di:waypoint x="850" y="730" />
+        <di:waypoint x="850" y="770" />
+        <di:waypoint x="1180" y="770" />
+        <di:waypoint x="1180" y="255" />
+        <di:waypoint x="1220" y="255" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

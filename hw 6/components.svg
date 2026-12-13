@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="1737pt" height="414pt"
+ viewBox="0.00 0.00 1737.00 414.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 392.36)">
+<title>Components</title>
+<polygon fill="white" stroke="none" points="-21.6,21.6 -21.6,-392.36 1715.01,-392.36 1715.01,21.6 -21.6,21.6"/>
+<text xml:space="preserve" text-anchor="middle" x="846.7" y="-348.76" font-family="Arial" font-size="20.00">C4 Components — контейнер Category scorer</text>
+<g id="clust1" class="cluster">
+<title>cluster_scorer</title>
+<polygon fill="white" stroke="#94a3b8" points="8,-65.56 8,-310.56 1362.4,-310.56 1362.4,-65.56 8,-65.56"/>
+<text xml:space="preserve" text-anchor="middle" x="685.2" y="-288.56" font-family="Arial" font-size="20.00">Category scorer [Python / ONNX Runtime]</text>
+</g>
+<g id="node1" class="node">
+<title>API</title>
+<path fill="#eeeeee" stroke="#6483a6" d="M1681.41,-320.12C1681.41,-320.12 1567.49,-320.12 1567.49,-320.12 1561.49,-320.12 1555.49,-314.12 1555.49,-308.12 1555.49,-308.12 1555.49,-275 1555.49,-275 1555.49,-269 1561.49,-263 1567.49,-263 1567.49,-263 1681.41,-263 1681.41,-263 1687.41,-263 1693.41,-269 1693.41,-275 1693.41,-275 1693.41,-308.12 1693.41,-308.12 1693.41,-314.12 1687.41,-320.12 1681.41,-320.12"/>
+<text xml:space="preserve" text-anchor="middle" x="1624.45" y="-295.46" font-family="Arial" font-size="13.00">Category API</text>
+<text xml:space="preserve" text-anchor="middle" x="1624.45" y="-279.86" font-family="Arial" font-size="13.00">[External container]</text>
+</g>
+<g id="node3" class="node">
+<title>Contract</title>
+<path fill="#eaf2ff" stroke="#6483a6" d="M224.96,-270.92C224.96,-270.92 28,-270.92 28,-270.92 22,-270.92 16,-264.92 16,-258.92 16,-258.92 16,-210.2 16,-210.2 16,-204.2 22,-198.2 28,-198.2 28,-198.2 224.96,-198.2 224.96,-198.2 230.96,-198.2 236.96,-204.2 236.96,-210.2 236.96,-210.2 236.96,-258.92 236.96,-258.92 236.96,-264.92 230.96,-270.92 224.96,-270.92"/>
+<text xml:space="preserve" text-anchor="middle" x="126.48" y="-246.26" font-family="Arial" font-size="13.00">Request validator</text>
+<text xml:space="preserve" text-anchor="middle" x="126.48" y="-230.66" font-family="Arial" font-size="13.00">[Component]</text>
+<text xml:space="preserve" text-anchor="middle" x="126.48" y="-215.06" font-family="Arial" font-size="13.00">Проверить поля и длину текста</text>
+</g>
+<g id="edge5" class="edge">
+<title>API&#45;&gt;Contract</title>
+<path fill="none" stroke="#475569" d="M1555.16,-302.13C1484.69,-312.11 1371.48,-325.56 1273.09,-325.56 523.39,-325.56 523.39,-325.56 523.39,-325.56 426.05,-325.56 318.6,-299.11 240.23,-274.73"/>
+<polygon fill="#475569" stroke="#475569" points="241.4,-271.43 230.81,-271.77 239.3,-278.11 241.4,-271.43"/>
+<text xml:space="preserve" text-anchor="middle" x="928.09" y="-328.86" font-family="Arial" font-size="11.00">title, description, taxonomy_version</text>
+</g>
+<g id="node2" class="node">
+<title>Registry</title>
+<path fill="#eeeeee" stroke="#6483a6" d="M183.44,-57.12C183.44,-57.12 69.52,-57.12 69.52,-57.12 63.52,-57.12 57.52,-51.12 57.52,-45.12 57.52,-45.12 57.52,-12 57.52,-12 57.52,-6 63.52,0 69.52,0 69.52,0 183.44,0 183.44,0 189.44,0 195.44,-6 195.44,-12 195.44,-12 195.44,-45.12 195.44,-45.12 195.44,-51.12 189.44,-57.12 183.44,-57.12"/>
+<text xml:space="preserve" text-anchor="middle" x="126.48" y="-32.46" font-family="Arial" font-size="13.00">Реестр моделей</text>
+<text xml:space="preserve" text-anchor="middle" x="126.48" y="-16.86" font-family="Arial" font-size="13.00">[External container]</text>
+</g>
+<g id="node5" class="node">
+<title>Loader</title>
+<path fill="#eaf2ff" stroke="#6483a6" d="M639.12,-161.72C639.12,-161.72 409.65,-161.72 409.65,-161.72 403.65,-161.72 397.65,-155.72 397.65,-149.72 397.65,-149.72 397.65,-85.4 397.65,-85.4 397.65,-79.4 403.65,-73.4 409.65,-73.4 409.65,-73.4 639.12,-73.4 639.12,-73.4 645.12,-73.4 651.12,-79.4 651.12,-85.4 651.12,-85.4 651.12,-149.72 651.12,-149.72 651.12,-155.72 645.12,-161.72 639.12,-161.72"/>
+<text xml:space="preserve" text-anchor="middle" x="524.39" y="-137.06" font-family="Arial" font-size="13.00">Version loader</text>
+<text xml:space="preserve" text-anchor="middle" x="524.39" y="-121.46" font-family="Arial" font-size="13.00">[Component]</text>
+<text xml:space="preserve" text-anchor="middle" x="524.39" y="-105.86" font-family="Arial" font-size="13.00">Проверить hash и таксономию</text>
+<text xml:space="preserve" text-anchor="middle" x="524.39" y="-90.26" font-family="Arial" font-size="13.00">Атомарно заменить активную модель</text>
+</g>
+<g id="edge6" class="edge">
+<title>Registry&#45;&gt;Loader</title>
+<path fill="none" stroke="#475569" d="M195.54,-43.86C247.89,-55.63 321.95,-72.28 386.43,-86.77"/>
+<polygon fill="#475569" stroke="#475569" points="385.52,-90.15 396.04,-88.93 387.05,-83.33 385.52,-90.15"/>
+<text xml:space="preserve" text-anchor="middle" x="317.31" y="-84.33" font-family="Arial" font-size="11.00">Артефакт и manifest</text>
+</g>
+<g id="node4" class="node">
+<title>Text</title>
+<path fill="#eaf2ff" stroke="#6483a6" d="M615.64,-270.92C615.64,-270.92 433.13,-270.92 433.13,-270.92 427.13,-270.92 421.13,-264.92 421.13,-258.92 421.13,-258.92 421.13,-210.2 421.13,-210.2 421.13,-204.2 427.13,-198.2 433.13,-198.2 433.13,-198.2 615.64,-198.2 615.64,-198.2 621.64,-198.2 627.64,-204.2 627.64,-210.2 627.64,-210.2 627.64,-258.92 627.64,-258.92 627.64,-264.92 621.64,-270.92 615.64,-270.92"/>
+<text xml:space="preserve" text-anchor="middle" x="524.39" y="-246.26" font-family="Arial" font-size="13.00">Text features</text>
+<text xml:space="preserve" text-anchor="middle" x="524.39" y="-230.66" font-family="Arial" font-size="13.00">[Component]</text>
+<text xml:space="preserve" text-anchor="middle" x="524.39" y="-215.06" font-family="Arial" font-size="13.00">Нормализация и токенизация</text>
+</g>
+<g id="edge1" class="edge">
+<title>Contract&#45;&gt;Text</title>
+<path fill="none" stroke="#475569" d="M237.24,-234.56C290.86,-234.56 355.34,-234.56 409.5,-234.56"/>
+<polygon fill="#475569" stroke="#475569" points="409.38,-238.06 419.38,-234.56 409.38,-231.06 409.38,-238.06"/>
+<text xml:space="preserve" text-anchor="middle" x="317.31" y="-237.86" font-family="Arial" font-size="11.00">Валидный текст</text>
+</g>
+<g id="node6" class="node">
+<title>Inference</title>
+<path fill="#eaf2ff" stroke="#6483a6" d="M1006.7,-253.92C1006.7,-253.92 849.48,-253.92 849.48,-253.92 843.48,-253.92 837.48,-247.92 837.48,-241.92 837.48,-241.92 837.48,-193.2 837.48,-193.2 837.48,-187.2 843.48,-181.2 849.48,-181.2 849.48,-181.2 1006.7,-181.2 1006.7,-181.2 1012.7,-181.2 1018.7,-187.2 1018.7,-193.2 1018.7,-193.2 1018.7,-241.92 1018.7,-241.92 1018.7,-247.92 1012.7,-253.92 1006.7,-253.92"/>
+<text xml:space="preserve" text-anchor="middle" x="928.09" y="-229.26" font-family="Arial" font-size="13.00">Model runner</text>
+<text xml:space="preserve" text-anchor="middle" x="928.09" y="-213.66" font-family="Arial" font-size="13.00">[Component]</text>
+<text xml:space="preserve" text-anchor="middle" x="928.09" y="-198.06" font-family="Arial" font-size="13.00">Рассчитать вероятности</text>
+</g>
+<g id="edge2" class="edge">
+<title>Text&#45;&gt;Inference</title>
+<path fill="none" stroke="#475569" d="M628.05,-230.22C688.76,-227.65 765.35,-224.4 825.81,-221.85"/>
+<polygon fill="#475569" stroke="#475569" points="825.94,-225.34 835.78,-221.42 825.64,-218.35 825.94,-225.34"/>
+<text xml:space="preserve" text-anchor="middle" x="744.3" y="-230.88" font-family="Arial" font-size="11.00">Тензоры признаков</text>
+</g>
+<g id="edge3" class="edge">
+<title>Loader&#45;&gt;Inference</title>
+<path fill="none" stroke="#475569" d="M651.39,-148.93C707.67,-162.94 773.1,-179.23 826.09,-192.42"/>
+<polygon fill="#475569" stroke="#475569" points="825.18,-195.8 835.73,-194.82 826.87,-189.01 825.18,-195.8"/>
+<text xml:space="preserve" text-anchor="middle" x="744.3" y="-191.31" font-family="Arial" font-size="11.00">Снимок активной модели</text>
+</g>
+<g id="node7" class="node">
+<title>Output</title>
+<path fill="#eaf2ff" stroke="#6483a6" d="M1342.4,-262.92C1342.4,-262.92 1201.78,-262.92 1201.78,-262.92 1195.78,-262.92 1189.78,-256.92 1189.78,-250.92 1189.78,-250.92 1189.78,-202.2 1189.78,-202.2 1189.78,-196.2 1195.78,-190.2 1201.78,-190.2 1201.78,-190.2 1342.4,-190.2 1342.4,-190.2 1348.4,-190.2 1354.4,-196.2 1354.4,-202.2 1354.4,-202.2 1354.4,-250.92 1354.4,-250.92 1354.4,-256.92 1348.4,-262.92 1342.4,-262.92"/>
+<text xml:space="preserve" text-anchor="middle" x="1272.09" y="-238.26" font-family="Arial" font-size="13.00">Response assembler</text>
+<text xml:space="preserve" text-anchor="middle" x="1272.09" y="-222.66" font-family="Arial" font-size="13.00">[Component]</text>
+<text xml:space="preserve" text-anchor="middle" x="1272.09" y="-207.06" font-family="Arial" font-size="13.00">Top&#45;3 и версия модели</text>
+</g>
+<g id="edge4" class="edge">
+<title>Inference&#45;&gt;Output</title>
+<path fill="none" stroke="#475569" d="M1018.95,-219.92C1067.97,-221.21 1128.58,-222.81 1178.08,-224.11"/>
+<polygon fill="#475569" stroke="#475569" points="1177.84,-227.61 1187.93,-224.37 1178.02,-220.61 1177.84,-227.61"/>
+<text xml:space="preserve" text-anchor="middle" x="1104.24" y="-226.95" font-family="Arial" font-size="11.00">Вектор вероятностей</text>
+</g>
+<g id="edge7" class="edge">
+<title>Output&#45;&gt;API</title>
+<path fill="none" stroke="#475569" d="M1354.79,-241.72C1411.85,-252.3 1487.62,-266.36 1544.15,-276.85"/>
+<polygon fill="#475569" stroke="#475569" points="1543.22,-280.24 1553.7,-278.62 1544.5,-273.35 1543.22,-280.24"/>
+<text xml:space="preserve" text-anchor="middle" x="1454.94" y="-275.65" font-family="Arial" font-size="11.00">Top&#45;3, p1, p2, model_version</text>
+</g>
+</g>
+</svg>
