@@ -1,0 +1,77 @@
+name: mts-message-screening
+x-app: &app
+  build: .
+  environment: &env
+    PG_DSN: postgresql://spam:spam@postgres:5432/spam
+    AMQP_URL: amqp://guest:guest@rabbitmq:5672/
+    PROJECT_ROOT: /project
+  volumes: ["./models:/project/models", "./reports:/project/reports"]
+  restart: unless-stopped
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: spam, POSTGRES_PASSWORD: spam, POSTGRES_DB: spam}
+    volumes: ["pg:/var/lib/postgresql/data", "./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spam"]
+      interval: 3s
+      retries: 20
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    volumes: ["rabbit:/var/lib/rabbitmq"]
+    ports: ["127.0.0.1:15672:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      retries: 30
+  bootstrap:
+    <<: *app
+    restart: "no"
+    command: python -m tasks.train
+  api:
+    <<: *app
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      postgres: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    ports: ["127.0.0.1:8100:8000"]
+  worker:
+    <<: *app
+    command: python -m app.worker
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      postgres: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+  ui:
+    <<: *app
+    command: streamlit run app/ui.py --server.address=0.0.0.0
+    environment:
+      <<: *env
+      API_URL: http://api:8000
+    ports: ["127.0.0.1:8502:8501"]
+    depends_on: [api]
+  airflow:
+    build: {context: ., dockerfile: Dockerfile.airflow}
+    command: standalone
+    user: "50000:0"
+    environment:
+      <<: *env
+      AIRFLOW__CORE__DAGS_FOLDER: /project/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
+      PYTHONPATH: /project
+    volumes: [".:/project", "airflow:/opt/airflow"]
+    ports: ["127.0.0.1:8082:8080"]
+    depends_on: [api]
+  grafana:
+    image: grafana/grafana:11.6.0
+    environment: {GF_SECURITY_ADMIN_USER: admin, GF_SECURITY_ADMIN_PASSWORD: homework}
+    volumes: ["./monitoring/provisioning:/etc/grafana/provisioning:ro", "./monitoring/dashboards:/var/lib/grafana/dashboards:ro"]
+    ports: ["127.0.0.1:3002:3000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+volumes:
+  pg:
+  rabbit:
+  airflow:

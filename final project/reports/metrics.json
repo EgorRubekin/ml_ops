@@ -1,0 +1,8 @@
+{
+  "average_precision": 0.9598648534848103,
+  "precision": 0.9022556390977443,
+  "recall": 0.916030534351145,
+  "validation_rows": 1034,
+  "champion_average_precision": 0.9598648534848103,
+  "accepted": true
+}

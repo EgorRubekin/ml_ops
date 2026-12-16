@@ -1,0 +1,14 @@
+flowchart LR
+    User[Оператор] --> UI[Streamlit]
+    UI --> API[FastAPI]
+    API --> Queue[RabbitMQ]
+    Queue --> Worker[ML worker]
+    Worker --> DB[(PostgreSQL)]
+    API --> DB
+    API --> Model[(Артефакты модели)]
+    Worker --> Model
+    Airflow[Airflow] --> Model
+    Airflow --> DB
+    Data[UCI SMS dataset] --> Airflow
+    DB --> Grafana[Grafana]
+    DB --> UI

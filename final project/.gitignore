@@ -1,0 +1,5 @@
+__pycache__/
+models/
+reports/*
+!reports/metrics.json
+.pytest_cache/
