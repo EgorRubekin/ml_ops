@@ -1,34 +1,40 @@
 schema: '2.0'
 stages:
   preprocess:
-    cmd: PYTHONPATH=.. python ../scripts/preprocess.py --input 
-      ../data/raw_demo.csv --output-dir data --cutoff 2018-01-01
+    cmd: PYTHONPATH=..:../.. python ../scripts/preprocess.py --input
+      ../data/olist --output-dir data --seed 42 --cutoff 2018-01-01
     deps:
-    - path: ../data/raw_demo.csv
+    - path: ../../common/prepare_fraud_dataset.py
       hash: md5
-      md5: 88dbacf61a6d1210379d8783005455c9
-      size: 195686
+      md5: a4329adf39dedb08775582b2cd7d4596
+      size: 6583
+    - path: ../data/olist
+      hash: md5
+      md5: f327dfc3c141636e09b29c7fe329ca73.dir
+      size: 50458829
+      nfiles: 6
     - path: ../scripts/preprocess.py
       hash: md5
-      md5: 513b4d26b46e10d93cbae71444a450d4
-      size: 2481
+      md5: 1ba2294f3f842a73c76995ef6714600e
+      size: 2985
     - path: ../training/contract.py
       hash: md5
       md5: 1ce595f94dd12539f236374eb702c1b7
       size: 401
     params:
       params.yaml:
+        split.random_seed: 42
         split.test_cutoff_date: '2018-01-01'
     outs:
     - path: ../feature_store/data/customer_features.parquet
       hash: md5
-      md5: e0455860b5a232075d2cd44ed987ebe8
-      size: 40573
+      md5: 0ad6941138ee1918b85c217b4eb97265
+      size: 5129671
     - path: data/test_fraud.parquet
       hash: md5
-      md5: 53a39833cede5fe3a2003f763c6dfcfd
-      size: 33957
+      md5: cf967fc740c131ea3ff4a39416fa1f77
+      size: 8706896
     - path: data/train_fraud.parquet
       hash: md5
-      md5: aa88ddae5f57eb5a572c0f8ca7e4b0ec
-      size: 72604
+      md5: 6de2245183e865e0ff90a396b5bcc594
+      size: 7277918

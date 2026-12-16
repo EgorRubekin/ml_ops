@@ -1,11 +1,13 @@
 stages:
   preprocess:
-    cmd: PYTHONPATH=.. python ../scripts/preprocess.py --input ../data/raw_demo.csv --output-dir data --cutoff ${split.test_cutoff_date}
+    cmd: PYTHONPATH=..:../.. python ../scripts/preprocess.py --input ../data/olist --output-dir data --seed ${split.random_seed} --cutoff ${split.test_cutoff_date}
     deps:
       - ../scripts/preprocess.py
       - ../training/contract.py
-      - ../data/raw_demo.csv
+      - ../data/olist
+      - ../../common/prepare_fraud_dataset.py
     params:
+      - split.random_seed
       - split.test_cutoff_date
     outs:
       - data/train_fraud.parquet

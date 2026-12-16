@@ -10,7 +10,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('request');args=parser.parse_args()
     r=json.loads(Path(args.request).read_text())
     store=FeatureStore(repo_path='feature_store')
-    online=store.get_online_features(features=[f'customer_activity_features:{x}' for x in HISTORY_COLS],entity_rows=[{'customer_id':str(r['customer_id'])}]).to_df()
+    online=store.get_online_features(features=[f'customer_activity_features:{x}' for x in HISTORY_COLS],entity_rows=[{'customer_id':str(r.get('customer_unique_id') or r['customer_id'])}]).to_df()
     for name in HISTORY_COLS:
         if online[name].isna().any():raise ValueError(f'No fresh online feature {name}')
     for name in FEATURE_COLS:online[name]=r[name]
